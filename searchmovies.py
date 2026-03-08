@@ -16,6 +16,7 @@ class searchMovies:
         json = self.get_request(url)
         return json
 
+    #Get Request 
     def get_request(self, url):
         get_request = httpx.get(url)
         return get_request.json()
