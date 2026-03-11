@@ -5,15 +5,23 @@ from searchTorBox import searchTorBox
 
 def TestSearchTMDBMovie():
     search = SearchTMDB()
-    SearchMovie = search.SearchMovie("Avengers", 1)
-    print(json.dumps(SearchMovie, indent=1))
+    SearchMovie : dict | None= search.SearchMovie("Avengers", 1) 
+    if type(SearchMovie) == dict:
+        movie_id = SearchMovie["results"][0]["id"]
+        return movie_id
+    else:
+        return None
 
 def TestSearchTorBox(TMDB_ID):
     search = searchTorBox()
-    search.Search(TMDB_ID)
+    return search.Search(TMDB_ID)
 
-
-TestSearchTMDBMovie()
+id = TestSearchTMDBMovie()
+if id != None: 
+    torbox_list : dict | None = TestSearchTorBox(TMDB_ID=id) 
+    if torbox_list != None:
+        data = torbox_list["data"]
+        print(torbox_list["data"].keys())
 
 
 

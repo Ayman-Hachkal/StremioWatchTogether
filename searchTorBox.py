@@ -20,7 +20,7 @@ class searchTorBox():
                 "Authorization": f"Bearer {self.torbox_access_token}"
                 }
         params = {
-                "check_cache": "true"
+                "check_cached": "true"
                 }
         try:
             with httpx.Client() as client:
