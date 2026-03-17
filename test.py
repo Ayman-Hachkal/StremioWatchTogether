@@ -1,7 +1,5 @@
-import json
 from SearchTMDB import SearchTMDB
-from searchTorBox import searchTorBox
-
+from TorBox import TorBox 
 
 def TestSearchTMDBMovie():
     search = SearchTMDB()
@@ -13,15 +11,20 @@ def TestSearchTMDBMovie():
         return None
 
 def TestSearchTorBox(TMDB_ID):
-    search = searchTorBox()
+    search = TorBox()
     return search.Search(TMDB_ID)
 
+
+tb = TorBox()
 id = TestSearchTMDBMovie()
 if id != None: 
     torbox_list : dict | None = TestSearchTorBox(TMDB_ID=id) 
     if torbox_list != None:
         data = torbox_list["data"]
-        print(torbox_list["data"].keys())
+        magnet = data["torrents"][0]["magnet"]
+        torrent : dict = tb.CreateTorrent(torrentMagnet=magnet)
+        tb.RequestDownload(torrentid=torrent["data"]["torrent_id"])
+
 
 
 
