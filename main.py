@@ -1,13 +1,12 @@
-from fastapi import FastAPI
+from typing import Annotated
+from fastapi import Depends, FastAPI
 
-import SearchTMDB
-from TorBox import TorBox
+from core.services import SearchTMDB, TorBox
+from core import auth
 
 app = FastAPI()
 
-@app.get("/")
-async def root():
-    return {"message": "Hello World"}
+app.include_router(auth.router)
 
 @app.get("/search/{movie_name}")
 async def get_movie(movie_name: str):
@@ -20,19 +19,19 @@ async def get_tv(tv_name: str):
     return tmdb.SearchTV(tv_name, 1)
 
 @app.get("/torbox/gettorrents/{tmdb_id}")
-async def Search(tmdb_id: str):
-    tb = TorBox()
+async def Search(token: auth.common_auth, tmdb_id: str):
+    tb = TorBox.TorBox()
     response = tb.Search(tmdb_id)
     return response
 
 @app.get("/torbox/createtorrent/{magnet}")
-async def create_torrent(magnet: str):
-    tb = TorBox()
+async def create_torrent(token: auth.common_auth, magnet: str):
+    tb = TorBox.TorBox()
     response = tb.CreateTorrent(magnet)
     return response 
 
 @app.get("/torbox/requestDownload/{torrentid}")
-async def request_download(torrent: str):
-    tb = TorBox()
+async def request_download(token: auth.common_auth, torrent: str):
+    tb = TorBox.TorBox()
     response = tb.RequestDownload(torrent)
     return response 
